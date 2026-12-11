@@ -41,13 +41,33 @@
 }
 
 /* ---- retro window frame: square corners, hard 1px phosphor edge ------- */
+/* border: none — the base draws a 2px #66BB6A border on decoration, and
+   GTK3 counts decoration border as part of the shadow area, i.e. OUTSIDE
+   the window geometry. A window placed flush against a monitor edge then
+   paints that bright line onto the neighbouring monitor. */
 decoration {
   border-radius: 0;
+  border: none;
   box-shadow: 0 0 0 1px #2E8C3C, 0 4px 14px 2px rgba(0, 0, 0, 0.55);
 }
 /* backdrop keeps identical shadow extents — differing extents resize the
-   CSD surface on every focus change (visible width-jitter in tiled VTE) */
+   CSD surface on every focus change (visible width-jitter in tiled VTE).
+   The base re-declares the 2px border here too, so clear it in both. */
 decoration:backdrop {
+  border: none;
+  box-shadow: 0 0 0 1px rgba(74, 214, 100, 0.30), 0 4px 14px 2px rgba(0, 0, 0, 0.40);
+}
+/* libhandy apps (Evince 46+ etc.) get the same bright line as a 2px
+   box-shadow spread from a more specific base rule — give them the plain
+   frame above instead, at matching specificity, in both states. */
+window.background.csd.unified,
+window.background.csd.unified > decoration,
+window.background.csd.unified > decoration-overlay {
+  box-shadow: 0 0 0 1px #2E8C3C, 0 4px 14px 2px rgba(0, 0, 0, 0.55);
+}
+window.background.csd.unified:backdrop,
+window.background.csd.unified > decoration:backdrop,
+window.background.csd.unified > decoration-overlay:backdrop {
   box-shadow: 0 0 0 1px rgba(74, 214, 100, 0.30), 0 4px 14px 2px rgba(0, 0, 0, 0.40);
 }
 window.csd,
