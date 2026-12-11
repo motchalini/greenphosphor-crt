@@ -89,7 +89,7 @@ Forge の既定キー(i3 風 Super+hjkl)と衝突する GNOME 標準キーを付
 | `Super+H` | ウィンドウ最小化 | **解除**(Forge: 左へフォーカス) |
 | `Super+L` | **画面ロック** | ロックは **`Super+Escape`** へ移動(Forge: 右へフォーカス) |
 | `Super+V` | 通知トレイ | 通知は `Super+M` のみに(Forge: 縦分割) |
-| `Super+1〜5` | dash のお気に入り N を起動 | **ワークスペース 1〜5 へ切替**(2026-09-11。詳細は「ワークスペース運用」) |
+| `Super+1〜4` | dash のお気に入り N を起動 | **ワークスペース 1〜4 へ切替**(2026-09-11 に 1〜5 で導入、2026-12-11 に4枚へ。詳細は「ワークスペース運用」) |
 | `Super+Return` | (カスタムキー)Tilix 起動 | **解除**(Forge: 直前フォーカス窓と位置入替)。Tilix 起動は `Shift+Super+Return` へ |
 
 ```sh
@@ -213,19 +213,28 @@ Forge 設定画面(`Super + .`)にも「New window attaches to」のドロップ
     50 桁まで細くしていた(Tilix の分割は常に 50/50 のため)。この細くする処理は、
     phosphor-window をペインの実行コマンドとして直接動かしている場合にだけ残っている。
 
-## ワークスペース運用(2026-09-11 決定)
+## ワークスペース運用(2026-09-11 決定・2026-12-11 に4枚へ組み直し)
 
-**固定5枚・役割固定(i3 流)**。GNOME の動的ワークスペースは「中間の空ワークスペース」を
+**固定4枚・役割固定(i3 流)**。GNOME の動的ワークスペースは「中間の空ワークスペース」を
 自動で消すため、番号と役割を結び付ける運用ができない。固定にして `Super+数字` で
 直接飛ぶ。
 
 | WS | 名前 | 入れるもの | 自動配置(auto-move-windows) |
 | --- | --- | --- | --- |
-| 1 | COCKPIT | **Tilix だけ**(天気の窓+mission-control+claude ペイン) | `com.gexperts.Tilix.desktop:1` |
-| 2 | WEB | Brave と Claude/GitHub/GitLab の PWA | `brave-browser.desktop:2` |
-| 3 | DOCS | 書類・PDF・LibreOffice・ファイル整理 | なし(WS3 に切り替えてから開く) |
-| 4 | TALK | Signal / Telegram Web / Proton Mail | `signal-desktop.desktop:4` ほか |
-| 5 | STUDIO | Inkscape / Blender / GIMP など浮動向きのアプリ | なし。**タイル停止** |
+| 1 | TTY | **Tilix だけ**(天気の窓+mission-control+claude ペイン) | `com.gexperts.Tilix.desktop:1` |
+| 2 | WEB | Brave(と Brave の PWA) | `brave-browser.desktop:2` |
+| 3 | TALK | Proton Mail / Lumo(Proton の AI チャット)/ Signal | `proton-mail.desktop:3`・`lumo.desktop:3`・`signal-desktop.desktop:3` |
+| 4 | NOTE | Obsidian・Files・PDF・LibreOffice | `md.obsidian.Obsidian.desktop:4`・`org.gnome.Nautilus.desktop:4`(PDF・LibreOffice は今いる WS に開く) |
+
+**2026-12-11 の組み直し(5枚→4枚)**: いつも使う3つ(Tilix・Brave・メールと AI チャット)を
+1〜3 に詰め、使っていなかった STUDIO を廃止した。根拠は GNOME のアプリ使用記録
+(`~/.local/share/gnome-shell/application_state` の score。最近ほど重い相対値)で、
+Tilix 24530 ／ Brave 7384 ／ Lumo 2787 ／ Files 544 ／ Proton Mail 424 ／ Obsidian 123 ／
+Signal 5。Blender・Inkscape・GIMP は記録なし。名前も短くした(COCKPIT→TTY、DOCS→NOTE)。
+本体画面(2560x1600 を 150%=横 1704 相当)では上バー左側を Space Bar と Rocketbar の
+アイコン列が取り合い、WS 名が切れることがあったため、その対策も兼ねる(同日 Rocketbar の
+`isolate-workspaces` = true、月の拡張 Luna は無効化)。名前と自動配置を変えても、開いて
+いた窓は元の番号に残るので、組み直しの直後だけ `Shift+Super+3/4` で移す。
 
 - **WS1 が Tilix の「全画面」**: Tilix 1枚で作業領域いっぱい(周りにギャップ
   だけ残す。gap-size 4 で、2026-12-11 のスクショ実測では画面端から窓の中身まで
@@ -239,13 +248,17 @@ Forge 設定画面(`Super + .`)にも「New window attaches to」のドロップ
   はみ出すこともなくなる。
   上バーまで消したいときだけ Tilix の `F11`(フォークは全画面窓を TILE のまま保持し
   再分割しない=forge-fw8)。WS1 に他の窓を開かないのが前提。
-- **通常作業は WS5 ではなく役割別**(2 Web / 3 Docs / 4 Talk)。自動配置ルールの無い
-  アプリ(Files、画像ビューア、LibreOffice、PDF など)は**今いるワークスペース**に開き、
-  auto-split でその場の窓の隣に付く。用が済んだら閉じる、が基本の作法。書類をまとめて
-  扱うときは先に `Super+3` で WS3(DOCS)へ移ってから開く。
-  長時間の整理作業なら WS5 で普通の重なり窓として使ってもよい。
-- **WS5 はタイル停止**: Forge の `workspace-skip-tile` = `4`(0 始まりの索引)。
-  `Shift+Super+W` でも同じ値がトグルされる(永続化される)。
+- **作業は役割別**(2 Web / 3 Talk / 4 Note)。Files と Obsidian は自動で WS4 に送られる。
+  GNOME 48 では保存・開くダイアログ(ポータル)も Nautilus が出すため、Files の自動配置で
+  ダイアログまで WS4 へ飛ばないかを確認した。Brave の `Ctrl+S` は Brave の上に出た
+  (2026-12-11、ユーザー確認)。もし別のアプリでダイアログが飛ぶなら、Files の自動配置を外す。
+  自動配置ルールの無いアプリ(画像ビューア、LibreOffice、PDF など)は**今いるワークスペース**
+  に開き、auto-split でその場の窓の隣に付く。用が済んだら閉じる、が基本の作法。書類を
+  まとめて扱うときは先に `Super+4` で WS4(NOTE)へ移ってから開く。
+- **タイルしない作業場は置かない**(2026-12-11 まで WS5 STUDIO がそれだった)。重なり窓で
+  使いたいときは、そのワークスペースで `Shift+Super+W`(Forge `workspace-active-tile-toggle`)。`workspace-skip-tile`
+  (0 始まりの索引のカンマ区切り)に今の WS がトグルで出し入れされ、永続化される。
+  戻すときも同じキー。今の値は `''`(全 WS でタイル)。
 - **机の2画面時**: `org.gnome.mutter workspaces-only-on-primary` = true なので
   副画面(HDMI-1)はワークスペースの外の固定領域。Brave を副画面に置けば
   Tilix 全画面とブラウザを同時に見られる。ノート単体では `Super+1` / `Super+2` の往復。
@@ -255,19 +268,21 @@ Forge 設定画面(`Super + .`)にも「New window attaches to」のドロップ
 - 名前(`workspace-names`)は Space Bar(下記)が左上に表示する。
 - **WS3 は 2026-11-28 に CODE → DOCS**。VS Code を開かなくなったため。VS Code を WS3 へ送る
   自動配置(`code.desktop:3`)も外したので、たまに開くと今いるワークスペースに出る。
+  (DOCS は 2026-12-11 に WS4 へ移して NOTE に改名)
 
 ### キー
 
 | 操作 | キー |
 | --- | --- |
-| WS1〜5 へ切替 | `Super + 1〜5`(`Super+Home/End` = 1/5、`Super+PgUp/PgDn` = 隣も残置) |
-| 今の窓を WS1〜5 へ移動 | `Shift + Super + 1〜5` |
+| WS1〜4 へ切替 | `Super + 1〜4`(`Super+Home/End` = 最初/最後、`Super+PgUp/PgDn` = 前/次の WS(`switch-to-workspace-left/right`)も残置) |
+| 今の窓を WS1〜4 へ移動 | `Shift + Super + 1〜4`(`Shift+Super+Home/End` = 最初/最後) |
 | Tilix を新窓で起動 | `Shift + Super + Return`(Forge `prefs-app-launch`、`launch-app-command` = `tilix`。auto-move で WS1 に行くので、他所で使うなら `Shift+Super+N` で移す) |
 | 直前フォーカス窓と位置入替 | `Super + Return`(Forge `window-swap-last-active`。Alt+Tab 順で次の窓=直前にフォーカスしていた窓とツリー上の位置を交換し、ポインタも付いてくる) |
 | 直前のワークスペースへ戻る | `Super + `` ``(Space Bar `activate-previous-key`、i3 の back_and_forth。GNOME の同アプリ内窓切替は `Alt+`` `` のみに) |
 
 `Super+1〜9` は GNOME 既定では dash のお気に入り N 起動(`switch-to-application-N`)。
-1〜5 を空にして付け替えた(6〜9 は既定のまま)。`Super+Return` は 2026-09-11 まで
+1〜5 を空にして付け替えた(6〜9 は既定のまま)。4枚にした 2026-12-11 に WS5 への切替・移動
+キーも外したので、`Super+5` / `Shift+Super+5` は何もしない。`Super+Return` は 2026-09-11 まで
 カスタムキー「Tilix 起動」(media-keys custom0)と Forge の swap-last-active が二重割当
 だった。カスタムキーを削除して Forge に寄せ、Tilix 起動は Forge の
 `launch-app-command` に移した。
@@ -276,7 +291,7 @@ Forge 設定画面(`Super + .`)にも「New window attaches to」のドロップ
 
 GNOME 45 以降の左上のワークスペース・ドットを i3 風の名前バーに置き換える拡張
 [Space Bar](https://extensions.gnome.org/extension/5090/space-bar/)
-(UUID `space-bar@luchrioh`、v34、GNOME 46〜49 対応)を導入。`1 COCKPIT  2 WEB …` と
+(UUID `space-bar@luchrioh`、v34、GNOME 46〜49 対応)を導入。`1 TTY  2 WEB …` と
 並び、現在の WS は淡緑の面+燐光緑 1px 枠(スクエア)、窓のある WS は明緑、空の WS は
 暗緑。クリック/ホイールで切替、現在の WS をクリックすると overview。
 
@@ -284,6 +299,11 @@ GNOME 45 以降の左上のワークスペース・ドットを i3 風の名前�
   `dconf load /org/gnome/shell/extensions/space-bar/ < src/space-bar/space-bar.dconf`。
   色は個別キー(`appearance.*-workspace-*`)から `application-styles` が自動生成される。
 - キーの整理: Space Bar 独自の Super+1〜9・移動キーは無効(GNOME 側の割当が正)。
+  **罠**: Space Bar の `enable-move-to-workspace-shortcuts` は、値を切り替えた瞬間に
+  GNOME の `move-to-workspace-1〜10` を書き換える(true で `<Super><Shift>N` を書き込み、
+  false で**既定値に reset**)。2026-12-11 に `Shift+Super+2〜5` が消えていた(1 は既定の
+  `Shift+Super+Home` だけ)のに気づいて付け直した。いつ消えたかは不明だが、この reset と
+  見られる。この設定を触ったら、下の適用コマンドの `move-to-workspace-*` を流し直す。
   `open-menu` 既定の `Super+W` は Forge のタイリング ON/OFF と衝突するので空。
   `activate-empty-key`(`Super+N`)は固定 WS では無意味なので空。
   `activate-previous-key` = `Super+`` `` は残し、代わりに GNOME の `switch-group` から
@@ -307,31 +327,36 @@ GNOME 45 以降の左上のワークスペース・ドットを i3 風の名前�
 
 ```sh
 gsettings set org.gnome.mutter dynamic-workspaces false
-gsettings set org.gnome.desktop.wm.preferences num-workspaces 5
-gsettings set org.gnome.desktop.wm.preferences workspace-names "['COCKPIT','WEB','DOCS','TALK','STUDIO']"
+gsettings set org.gnome.desktop.wm.preferences num-workspaces 4
+gsettings set org.gnome.desktop.wm.preferences workspace-names "['TTY','WEB','TALK','NOTE']"
 for i in 1 2 3 4 5; do
   gsettings set org.gnome.shell.keybindings switch-to-application-$i "[]"
+done
+for i in 1 2 3 4; do
   gsettings set org.gnome.desktop.wm.keybindings switch-to-workspace-$i "['<Super>$i']"
   gsettings set org.gnome.desktop.wm.keybindings move-to-workspace-$i "['<Super><Shift>$i']"
 done
+gsettings set org.gnome.desktop.wm.keybindings switch-to-workspace-5 "[]"
+gsettings set org.gnome.desktop.wm.keybindings move-to-workspace-5 "[]"
 gsettings set org.gnome.desktop.wm.keybindings switch-to-workspace-1 "['<Super>1','<Super>Home']"
 gsettings set org.gnome.desktop.wm.keybindings move-to-workspace-1 "['<Super><Shift>1','<Super><Shift>Home']"
 d=~/.local/share/gnome-shell/extensions/auto-move-windows@gnome-shell-extensions.gcampax.github.com/schemas
 gsettings --schemadir $d set org.gnome.shell.extensions.auto-move-windows application-list \
-  "['com.gexperts.Tilix.desktop:1','brave-browser.desktop:2','signal-desktop.desktop:4','proton-mail.desktop:4','brave-ibblmnobmgdmpoeblocemifbpglakpoi-Default.desktop:4']"
+  "['com.gexperts.Tilix.desktop:1','brave-browser.desktop:2','signal-desktop.desktop:3','proton-mail.desktop:3','lumo.desktop:3','md.obsidian.Obsidian.desktop:4','org.gnome.Nautilus.desktop:4']"
 # カスタムキー Super+Return(Tilix 起動)を削除。custom1 = Mission Control Capture(Super+I)は残す
 gsettings set org.gnome.settings-daemon.plugins.media-keys custom-keybindings \
   "['/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1/']"
 dconf reset -f /org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/
 f=~/.local/share/gnome-shell/extensions/forge@jmmaranan.com/schemas
 gsettings --schemadir $f set org.gnome.shell.extensions.forge launch-app-command 'tilix'
-gsettings --schemadir $f set org.gnome.shell.extensions.forge workspace-skip-tile '4'
+gsettings --schemadir $f set org.gnome.shell.extensions.forge workspace-skip-tile ''
 ```
 
 全部 gsettings なので再ログイン不要・即時反映。適用時点で開いていた窓は元の場所に
 残るので、初回だけ Tilix を `Shift+Super+1`、Brave を `Shift+Super+2` で移す。
-Brave の PWA は `brave-<id>-Default.desktop` という個別 ID を持つので、Telegram Web
-(`ibblmnob…`)だけ WS4 に送っている(ID は `~/.local/share/applications/` で確認)。
+Brave の PWA は `brave-<id>-Default.desktop` という個別 ID を持つので、PWA だけ別の WS に
+送りたいときはその ID で指定する(ID は `~/.local/share/applications/` で確認)。今は個別に
+送っている PWA はない(9/11 〜 12 月初めは Telegram Web を WS4 に送っていた)。
 
 ### 巻き戻し
 
