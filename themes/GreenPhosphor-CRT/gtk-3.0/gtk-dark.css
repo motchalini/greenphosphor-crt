@@ -8326,7 +8326,7 @@ window.csd,
 window.csd > .titlebar { border-radius: 0; }
 /* the vendored base re-rounds several window types with selectors more
    specific than the plain `decoration` reset above — square them all here.
-   Radius only: ring colors / shadows stay whatever the base gives them.
+   Radius only here (the libhandy ring is replaced in the frame block above).
    - window…unified: libhandy apps (Evince 46+ etc.), 12px in base
    - terminal-window: gnome-terminal toplevel, 14px top in base
    - .csd.popup decoration: menu/popover surfaces, 14px in base

@@ -228,7 +228,8 @@ Forge 設定画面(`Super + .`)にも「New window attaches to」のドロップ
 | 5 | STUDIO | Inkscape / Blender / GIMP など浮動向きのアプリ | なし。**タイル停止** |
 
 - **WS1 が Tilix の「全画面」**: Tilix 1枚で作業領域いっぱい(周りにギャップ
-  4px だけ残す)。以前は単窓のときギャップを消していた(`window-gap-hidden-on-single
+  だけ残す。gap-size 4 で、2026-12-11 のスクショ実測では画面端から窓の中身まで
+  約12px=黒い余白8+フォーカス枠4。単窓の扱いは全 WS・全モニター共通)。以前は単窓のときギャップを消していた(`window-gap-hidden-on-single
   true`)が、**2026-12-11 に false へ変更**。ギャップ 0 だと Forge は
   フォーカス枠を窓の外へずらさず(inset 0)窓の内側に重ねて描くため、
   ペイン名の頭文字(「1: うさぎの窓」の「1」など)が枠に隠れていた。モニター
