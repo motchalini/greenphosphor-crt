@@ -69,7 +69,7 @@ gnome-extensions enable forge@jmmaranan.com
 
 ```sh
 d=~/.local/share/gnome-shell/extensions/forge@jmmaranan.com/schemas
-gsettings --schemadir $d set org.gnome.shell.extensions.forge window-gap-hidden-on-single true
+gsettings --schemadir $d set org.gnome.shell.extensions.forge window-gap-hidden-on-single false
 gsettings --schemadir $d set org.gnome.shell.extensions.forge auto-split-enabled true
 ```
 
@@ -227,8 +227,15 @@ Forge 設定画面(`Super + .`)にも「New window attaches to」のドロップ
 | 4 | TALK | Signal / Telegram Web / Proton Mail | `signal-desktop.desktop:4` ほか |
 | 5 | STUDIO | Inkscape / Blender / GIMP など浮動向きのアプリ | なし。**タイル停止** |
 
-- **WS1 が Tilix の「全画面」**: Forge は単窓のときギャップを消す
-  (`window-gap-hidden-on-single`)ので、Tilix 1枚で作業領域いっぱいになる。
+- **WS1 が Tilix の「全画面」**: Tilix 1枚で作業領域いっぱい(周りにギャップ
+  4px だけ残す)。以前は単窓のときギャップを消していた(`window-gap-hidden-on-single
+  true`)が、**2026-12-11 に false へ変更**。ギャップ 0 だと Forge は
+  フォーカス枠を窓の外へずらさず(inset 0)窓の内側に重ねて描くため、
+  ペイン名の頭文字(「1: うさぎの窓」の「1」など)が枠に隠れていた。モニター
+  2枚のときは単窓でも枠を出す仕様(`focus-border-hidden-on-single` は1枚のとき
+  しか効かない)なので、ギャップを残して枠を外側に逃がすのが設定だけで済む
+  直し方。窓が画面の端から離れるので、GTK3 の 1px の輪が隣のモニターに
+  はみ出すこともなくなる。
   上バーまで消したいときだけ Tilix の `F11`(フォークは全画面窓を TILE のまま保持し
   再分割しない=forge-fw8)。WS1 に他の窓を開かないのが前提。
 - **通常作業は WS5 ではなく役割別**(2 Web / 3 Docs / 4 Talk)。自動配置ルールの無い
