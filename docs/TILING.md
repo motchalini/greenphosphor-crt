@@ -87,18 +87,30 @@ Forge の既定キー(i3 風 Super+hjkl)と衝突する GNOME 標準キーを付
 | キー | 旧割当(GNOME) | 新割当 |
 | --- | --- | --- |
 | `Super+H` | ウィンドウ最小化 | **解除**(Forge: 左へフォーカス) |
-| `Super+L` | **画面ロック** | ロックは **`Super+Escape`** へ移動(Forge: 右へフォーカス) |
-| `Super+V` | 通知トレイ | 通知は `Super+M` のみに(Forge: 縦分割) |
+| `Super+L` | **画面ロック** | **解除**(Forge: 右へフォーカス)。ロックは Forge の **`Super+Q`**(`prefs-lock-screen`) |
+| `Super+V` | 通知トレイ | **解除**(Forge: 縦分割)。通知トレイを開くキーは無し(最新の通知だけなら `Super+N`) |
 | `Super+1〜4` | dash のお気に入り N を起動 | **ワークスペース 1〜4 へ切替**(2026-09-11 に 1〜5 で導入、2026-12-11 に4枚へ。詳細は「ワークスペース運用」) |
 | `Super+Return` | (カスタムキー)Tilix 起動 | **解除**(Forge: 直前フォーカス窓と位置入替)。Tilix 起動は `Shift+Super+Return` へ |
 
 ```sh
 gsettings set org.gnome.desktop.wm.keybindings minimize "[]"
-gsettings set org.gnome.settings-daemon.plugins.media-keys screensaver "['<Super>Escape']"
-gsettings set org.gnome.shell.keybindings toggle-message-tray "['<Super>m']"
+# ロック(screensaver)と通知トレイ(toggle-message-tray)は Forge が上書きするので設定しない(下記)
 ```
 
 巻き戻しは各キーを `gsettings reset` するだけ。
+
+**2026-12-11 訂正: ロックと通知トレイのキーは Forge が持っていく。** 以前はロックを
+`Super+Escape`、通知トレイを `Super+M` に付け替えていたが、いまのフォーク版 Forge
+(v49-90-beta.3)は有効になるとき(ログイン時など)に GNOME の
+`org.gnome.settings-daemon.plugins.media-keys screensaver` と
+`org.gnome.shell.keybindings toggle-message-tray` を空にする(拡張内の
+`lib/shared/gnome-overrides.js`。無効化したときに元の値へ戻す)。gsettings で付け直しても
+次に Forge が有効になると消える。
+
+- ロックは Forge の `prefs-lock-screen` = **`Super+Q`**(`loginctl lock-session` を実行)に任せる。
+  `Super+Escape` は mutter の `restore-shortcuts`(既定)が持っているだけで、ロックはしない。
+- 通知トレイを開くキーは無い。最新の通知を開くのは GNOME 既定の `Super+N`
+  (`focus-active-notification`)。トレイ自体はトップバーの時計をクリックして開く。
 
 ## チートシート(Forge 既定キー)
 
@@ -120,6 +132,7 @@ gsettings set org.gnome.shell.keybindings toggle-message-tray "['<Super>m']"
 | ギャップ増減 | `Ctrl + Super + +` / `Ctrl + Super + -` |
 | フォーカス枠の表示切替 | `Super + X` |
 | Forge 設定を開く | `Super + .` |
+| 画面ロック(`prefs-lock-screen`) | `Super + Q` |
 
 ※ この環境は **auto-split 有効**のため、新規窓の分割方向は取り付け先窓の
 アスペクト比で自動決定される(横長→横並び/縦長→縦積み)。`Super + V / Z` の
@@ -172,7 +185,7 @@ Forge 設定画面(`Super + .`)にも「New window attaches to」のドロップ
 
 ## 運用メモ
 
-- **画面ロックは `Super + Escape`**(忘れやすいので注意)。
+- **画面ロックは `Super + Q`**(Forge の `prefs-lock-screen`。`Super+Escape` と `Super+L` ではロックされない)。
 - フォーカス中の窓 = 明るい燐光緑 3px スクエア枠(窓の外側に描画・Forge)。
   全窓共通の 1px 枠はテーマ側(`decoration` / `window.csd` の box-shadow)が描く。
 - フォーカス窓の**右または下にだけ出る淡緑の線は「分割ヒント」**(手動分割の
