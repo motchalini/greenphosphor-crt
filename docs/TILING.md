@@ -249,6 +249,9 @@ Signal 5。Blender・Inkscape・GIMP は記録なし。名前も短くした(COC
   上バーまで消したいときだけ Tilix の `F11`(フォークは全画面窓を TILE のまま保持し
   再分割しない=forge-fw8)。WS1 に他の窓を開かないのが前提。
 - **作業は役割別**(2 Web / 3 Talk / 4 Note)。Files と Obsidian は自動で WS4 に送られる。
+  GNOME 48 では保存・開くダイアログ(ポータル)も Nautilus が出すため、Files の自動配置で
+  ダイアログまで WS4 へ飛ばないかを確認した。Brave の `Ctrl+S` は Brave の上に出た
+  (2026-12-11、ユーザー確認)。もし別のアプリでダイアログが飛ぶなら、Files の自動配置を外す。
   自動配置ルールの無いアプリ(画像ビューア、LibreOffice、PDF など)は**今いるワークスペース**
   に開き、auto-split でその場の窓の隣に付く。用が済んだら閉じる、が基本の作法。書類を
   まとめて扱うときは先に `Super+4` で WS4(NOTE)へ移ってから開く。
@@ -271,7 +274,7 @@ Signal 5。Blender・Inkscape・GIMP は記録なし。名前も短くした(COC
 
 | 操作 | キー |
 | --- | --- |
-| WS1〜4 へ切替 | `Super + 1〜4`(`Super+Home/End` = 最初/最後、`Super+PgUp/PgDn` = 隣も残置) |
+| WS1〜4 へ切替 | `Super + 1〜4`(`Super+Home/End` = 最初/最後、`Super+PgUp/PgDn` = 前/次の WS(`switch-to-workspace-left/right`)も残置) |
 | 今の窓を WS1〜4 へ移動 | `Shift + Super + 1〜4`(`Shift+Super+Home/End` = 最初/最後) |
 | Tilix を新窓で起動 | `Shift + Super + Return`(Forge `prefs-app-launch`、`launch-app-command` = `tilix`。auto-move で WS1 に行くので、他所で使うなら `Shift+Super+N` で移す) |
 | 直前フォーカス窓と位置入替 | `Super + Return`(Forge `window-swap-last-active`。Alt+Tab 順で次の窓=直前にフォーカスしていた窓とツリー上の位置を交換し、ポインタも付いてくる) |
